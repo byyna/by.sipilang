@@ -1,0 +1,20 @@
+{
+  "name": "prjck-ddg-website",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "tailwindcss": "^4.2.1"
+  },
+  "dependencies": {
+    "firebase": "^12.10.0",
+    "framer-motion": "^12.37.0",
+    "react-router-dom": "^7.13.1"
+  }
+}

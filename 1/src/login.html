@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Sipilang</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+
+  <body class="bg-gray-200 flex items-center justify-center min-h-screen">
+    <div class="w-[1000px] h-[600px] flex shadow-xl">
+      <div class="w-1/2 bg-indigo-900 flex items-center justify-center">
+        <div class="bg-indigo-800 p-3 rounded-3xl border-4 border-white">
+          <img src="anim/animasi.jpeg" class="w-[260px] rounded-2xl" />
+        </div>
+      </div>
+
+      <div class="w-1/2 bg-gray-100 flex items-center justify-center">
+        <div class="bg-indigo-900 text-white w-[320px] p-7 rounded-2xl">
+          <h1 class="text-xl font-bold">Masuk</h1>
+          <p class="text-xs text-gray-300 mb-5">Silahkan masuk ke akun anda</p>
+
+          <p class="text-xs mb-1">Email</p>
+          <input
+            type="email"
+            placeholder="Masukan email anda"
+            class="w-full mb-3 p-2 rounded bg-gray-200 text-black text-xs outline-none"
+          />
+
+          <p class="text-xs mb-1">Password</p>
+          <input
+            type="password"
+            placeholder="Masukan password anda"
+            class="w-full mb-3 p-2 rounded bg-gray-200 text-black text-xs outline-none"
+          />
+
+          <div class="flex justify-between text-[10px] mb-3">
+            <label class="flex items-center gap-1">
+              <input type="checkbox" />
+              ingat saya
+            </label>
+
+            <a href="#" class="text-gray-300">lupa password?</a>
+          </div>
+
+          <button class="w-full bg-white text-black py-1 rounded text-xs mb-3">
+            Masuk
+          </button>
+
+          <p class="text-center text-[10px] mb-3">
+            Belum punya akun? <span class="underline">Daftar</span>
+          </p>
+
+          <p class="text-center text-[10px] mb-3 text-gray-300">
+            atau masuk dengan
+          </p>
+
+          <button class="w-full bg-white text-black py-1 rounded text-xs mb-2">
+            Masuk dengan Google
+          </button>
+
+          <button class="w-full bg-white text-black py-1 rounded text-xs mb-2">
+            Masuk dengan Facebook
+          </button>
+
+          <button class="w-full bg-white text-black py-1 rounded text-xs">
+            Masuk dengan Apple
+          </button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

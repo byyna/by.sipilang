@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Verifikasi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+
+  <body class="bg-gray-100 flex items-center justify-center min-h-screen">
+    <div class="w-full max-w-2xl px-4">
+      <!-- Header -->
+      <div class="flex items-center justify-between mb-6">
+        <!-- BACK BUTTON -->
+        <button
+          onclick="history.back()"
+          class="w-12 h-12 flex items-center justify-center rounded-full bg-white shadow hover:bg-gray-200 active:scale-90 transition text-xl"
+        >
+          ←
+        </button>
+
+        <h1 class="text-2xl font-semibold">Verifikasi</h1>
+
+        <img src="logo.png" alt="logo" class="h-10" />
+      </div>
+
+      <!-- Card -->
+      <div
+        class="bg-[#1E1E5E] rounded-3xl p-8 text-center text-white shadow-lg"
+      >
+        <!-- OTP -->
+        <div class="flex justify-center gap-4 mb-6">
+          <input type="text" maxlength="1" class="otp" />
+          <input type="text" maxlength="1" class="otp" />
+          <input type="text" maxlength="1" class="otp" />
+          <input type="text" maxlength="1" class="otp" />
+        </div>
+
+        <!-- Resend -->
+        <p class="text-sm mb-6">
+          belum menerima kode?
+          <span
+            id="resend"
+            class="text-blue-400 cursor-pointer hover:underline opacity-50 pointer-events-none"
+          >
+            resend (30)
+          </span>
+        </p>
+
+        <!-- Button -->
+        <button
+          id="btn"
+          class="w-full bg-gray-300 text-black py-3 rounded-lg font-medium transition opacity-50 cursor-not-allowed"
+        >
+          Masuk
+        </button>
+      </div>
+    </div>
+
+    <!-- POPUP -->
+    <div
+      id="popup"
+      class="fixed inset-0 bg-black/50 flex items-center justify-center hidden"
+    >
+      <div class="bg-white p-6 rounded-xl text-center w-72 animate-scale">
+        <h2 id="popupText" class="text-lg font-semibold mb-4">Sukses</h2>
+        <button
+          onclick="closePopup()"
+          class="bg-[#1E1E5E] text-white px-4 py-2 rounded-lg"
+        >
+          OK
+        </button>
+      </div>
+    </div>
+
+    <style>
+      .otp {
+        width: 60px;
+        height: 60px;
+        border-radius: 9999px;
+        text-align: center;
+        font-size: 20px;
+        color: black;
+        outline: none;
+        transition: 0.2s;
+      }
+
+      .otp:focus {
+        transform: scale(1.1);
+        box-shadow: 0 0 0 3px #3b82f6;
+      }
+
+      @keyframes scale {
+        0% {
+          transform: scale(0.7);
+          opacity: 0;
+        }
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+
+      .animate-scale {
+        animation: scale 0.2s ease;
+      }
+    </style>
+
+    <script>
+      const inputs = document.querySelectorAll(".otp");
+      const button = document.getElementById("btn");
+      const resend = document.getElementById("resend");
+
+      // AUTO PINDAH INPUT
+      inputs.forEach((input, index) => {
+        input.addEventListener("input", () => {
+          input.value = input.value.replace(/[^0-9]/g, "");
+
+          if (input.value && index < inputs.length - 1) {
+            inputs[index + 1].focus();
+          }
+
+          checkOTP();
+        });
+
+        input.addEventListener("keydown", (e) => {
+          if (e.key === "Backspace" && !input.value && index > 0) {
+            inputs[index - 1].focus();
+          }
+        });
+      });
+
+      // CEK OTP LENGKAP
+      function checkOTP() {
+        let filled = [...inputs].every((i) => i.value !== "");
+
+        if (filled) {
+          button.classList.remove(
+            "opacity-50",
+            "cursor-not-allowed",
+            "bg-gray-300",
+          );
+          button.classList.add("bg-white");
+        } else {
+          button.classList.add(
+            "opacity-50",
+            "cursor-not-allowed",
+            "bg-gray-300",
+          );
+        }
+      }
+
+      // BUTTON CLICK
+      button.addEventListener("click", () => {
+        let code = [...inputs].map((i) => i.value).join("");
+
+        if (code === "1234") {
+          showPopup("Verifikasi Berhasil ✅");
+        } else {
+          showPopup("Kode Salah ❌");
+        }
+      });
+
+      // POPUP
+      function showPopup(text) {
+        document.getElementById("popup").classList.remove("hidden");
+        document.getElementById("popupText").innerText = text;
+      }
+
+      function closePopup() {
+        document.getElementById("popup").classList.add("hidden");
+      }
+
+      // RESEND TIMER
+      let time = 30;
+      const timer = setInterval(() => {
+        time--;
+        resend.innerText = `resend (${time})`;
+
+        if (time <= 0) {
+          clearInterval(timer);
+          resend.innerText = "resend";
+          resend.classList.remove("opacity-50", "pointer-events-none");
+        }
+      }, 1000);
+
+      resend.addEventListener("click", () => {
+        alert("Kode dikirim ulang!");
+      });
+    </script>
+  </body>
+</html>
